@@ -1,0 +1,93 @@
+/* product-list.css */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+  color: #333;
+}
+
+/* --- БЛОК ПОИСКА --- */
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 500px;
+  padding: 15px 25px;
+  font-size: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 30px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.search-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+}
+
+/* --- СЕТКА ТОВАРОВ --- */
+.product-grid {
+  display: grid;
+  /* Магия адаптивности: колонки не уже 300px, заполняют всё свободное место */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+/* Сообщение, если ничего не найдено */
+.no-results {
+  grid-column: 1 / -1; /* Растягиваем на всю ширину сетки */
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: #777;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+}
+
+.total-sales-container {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.sales-info h3 {
+    margin: 0;
+    color: #444;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.revenue-amount {
+    color: #060606; /* Яркий акцент на деньгах */
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-left: 10px;
+}
+
+.details-link {
+    color: #ff0000;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border: 1px solid #ff0000;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.details-link:hover {
+  background: #ff0000;
+  color: #fff;
+}

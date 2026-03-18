@@ -1,0 +1,33 @@
+<div class = "container">
+    <div class="search-container">
+        <input 
+        type="text" 
+        class="search-input" 
+        placeholder="example : 'audi' or 'number of tire'"
+        [ngModel] = "searchTerm()"
+        (ngModelChange) = "searchTerm.set($event)"
+        >
+    </div>
+
+    <div class="total-sales-container">
+        <div class="sales-info">
+            <h3>Общий доход: <span class="revenue-amount">{{ totalRevenue() }} KZT</span></h3>
+        </div>
+        <a routerLink="/sales-report" class="details-link">
+            Подробный отчет →
+        </a>
+    </div>
+
+    <div class="product-grid">
+        @for(product of filteredProducts(); track product.ID){
+            <app-product-item [product] = "product" 
+            (SaleButton) = "SalesHandler($event)"></app-product-item>
+            
+        }@empty{
+            <div class="no-results">
+                <p>No such item</p>
+            </div>
+            
+        }
+    </div> 
+</div>

@@ -1,0 +1,27 @@
+<div class="image-part">
+    <img [src]="product().image" [alt]="product().productName" class="main-image">
+</div>
+
+<div class="description-part">
+    <h2> {{ product().productName }} </h2>
+    <p class="desc-text"> {{ product().description }} </p>
+
+    <div class="price-block">
+        <span class="price"> {{ product().price }} KZT </span>
+
+    </div>
+
+</div>
+
+<div class="contact-part">
+    <a [href]="'tel:' + product().linkToCall " class="call-button"> Call Barys </a>
+</div>  
+
+<div class="count-sales-part">
+    <p class="quantity-of-tires">{{ product().count }}</p>
+    <button 
+    (click) = "onSale()" 
+    [disabled]="product().count === 0"
+    class="sale-btn"
+    > {{product().count > 0 ? 'Продать' : 'Нет на складе'}} </button>
+</div>
